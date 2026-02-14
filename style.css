@@ -1,0 +1,208 @@
+/* ================== GENERAL STYLING ================== */
+body {
+    margin: 0;
+    font-family: "Lilita One", sans-serif;
+    background-color: #E9EFA7 ; /* solid black default */
+    color: white;
+}
+
+/* ================== HERO SECTION ================== */
+.hero {
+    text-align: center;
+    padding: 150px 20px;
+    background-image: url("https://i.ytimg.com/vi/AZTYR5lpT5A/maxresdefault.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: #6DBEF2; /* solid black overlay to prevent white line */
+    color: white;
+    margin-bottom: 0; /* remove spacing under hero */
+}
+
+.hero p {
+    font-size: 18px;
+    margin-top: 20px;
+}
+
+.logo {
+    max-width: 600px;
+    width: 80%;
+    height: auto;
+    margin-bottom: 20px;
+}
+
+/* ================== INFO SECTION ================== */
+.info {
+    padding: 100px 20px;
+    background-color: #74A9D2; /* consistent dark section */
+    position: relative;
+    overflow: hidden;
+}
+
+.info-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 100px;
+    justify-content: center;
+}
+
+.info-box {
+    background-color: #fff; /* black background */
+    padding: 40px 30px;
+    border-radius: 15px;
+    flex: 1 1 300px;
+    max-width: 400px;
+    text-align: center;
+    color: black;
+    animation: float 3s ease-in-out infinite;
+}
+
+.info-box:nth-child(1) { animation-duration: 4s; }
+.info-box:nth-child(2) { animation-duration: 5s; }
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+}
+
+/* ================== NEWSBOARD (CENTER BOX) ================== */
+.newsboard {
+    max-width: 800px;
+    margin: 30px auto;
+    background-color: #A7EFE8;
+    border-radius: 12px;
+    padding: 15px 0;
+    overflow: hidden;
+}
+
+.newsboard .news-content {
+    display: inline-block;
+    white-space: nowrap;
+    color: #000;
+    font-weight: bold;
+    font-size: 16px;
+    padding-left: 100%;
+    animation: scroll-left 25s linear infinite;
+}
+
+@keyframes scroll-left {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-200%);
+    }
+}
+
+/* Pause on hover */
+.newsboard:hover .news-content {
+    animation-play-state: paused;
+}
+
+/* ================== STORE BUTTON ================== */
+.store-button-container {
+    text-align: center;
+    margin-top: 0; 
+    background-color: #747FD2; 
+    padding: 20px 0;
+    border-top-left-radius: 15px;   /* rounded top-left corner */
+    border-top-right-radius: 15px;  /* rounded top-right corner */
+}
+
+.store-btn {
+    display: inline-block;
+    padding: 20px 40px;
+    font-size: 18px;
+    font-weight: bold;
+    color: black;
+    text-decoration: none;
+    border-radius: 50px;
+    background-color: #74A9D2; /* same as container for seamless look */
+}
+
+.store-btn:hover {
+    background-color: #23AFEF; /* fill on hover */
+    color: #000; /* text flips */
+    box-shadow: 0 0 25px #23AFEF, 0 0 40px #23AFEF inset;
+}
+
+/* ================== RESPONSIVE DESIGN ================== */
+@media (max-width: 800px) {
+    .info-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .info-box {
+        max-width: 90%;
+    }
+}
+
+@media (max-width: 500px) {
+    .logo { max-width: 300px; }
+    .hero { padding: 80px 20px; }
+    .info-box { padding: 20px; }
+    .hero p { font-size: 16px; }
+}
+
+/* ================== FEATURE SECTION ================== */
+.feature {
+    padding: 80px 20px;
+    background-color: #748ED2; /* matches info section */
+}
+
+.feature-container {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    max-width: 1000px;
+    margin: 0 auto;
+    flex-wrap: nowrap;
+    position: relative; /* needed for absolute adjustments if used */
+}
+
+.feature-image {
+    width: 300%;
+    max-width: 900px;
+    border-radius: 15px;
+    object-fit: cover;
+    margin-left: -400px;  /* move image 40px left outside normal container */
+}
+
+.feature-text h2 {
+    font-weight: 900;
+    font-size: 24px;
+    text-shadow: 3px 3px #05007C; /* soft shadow to make it stand out */
+}
+
+
+.feature-text h2 {
+    font-size: 40px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    color: #0B00FF;
+}
+
+.feature-text p {
+    font-size: 16px;
+    color: #333;
+    line-height: 2;
+}
+
+/* ================== RESPONSIVE ================== */
+@media (max-width: 800px) {
+    .feature-container {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .feature-text h2 {
+        font-size: 22px;
+    }
+
+    .feature-text p {
+        font-size: 15px;
+    }
+}
